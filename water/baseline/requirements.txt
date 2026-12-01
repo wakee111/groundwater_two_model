@@ -1,0 +1,5 @@
+# Use groundwater_huaji, cloned from TimeSeries_huaji; do not upgrade the source.
+# Verified runtime: Python 3.10.20, torch 2.5.1+cu121, CUDA 12.1.
+torch==2.5.1
+numpy==2.2.6
+pandas==2.3.3

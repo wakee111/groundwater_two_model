@@ -1,0 +1,6 @@
+/water/data/
+/water_cstcn_model1/data
+/water_htimexer_model2/data
+__pycache__/
+*.pyc
+*.pending

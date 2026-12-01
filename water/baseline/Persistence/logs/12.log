@@ -1,0 +1,137 @@
+2026-11-24T07:38:57+00:00 EXPERIMENT_SUBMITTED model=Persistence pid=2430386 ppid=1 sid=2430386
+2026-11-24T07:38:57+00:00 {"config": {"model": "Persistence", "seq_len": 52, "pred_len": 12, "enc_in": 16, "c_out": 1, "target": "GWL", "seed": 2024, "epochs": 20, "patience": 5, "batch_size": 512, "workers": 2, "learning_rate": 0.001, "minimum_lr": 0.0, "adam_epsilon": 0.0001, "hidden_size": 128, "num_layers": 1, "dropout": 0.1, "d_model": 128, "d_ff": 256, "e_layers": 2, "n_heads": 8, "patch_len": 16, "stride": 8, "mlp_width": 512, "pool_kernels": [2, 2, 1], "freq_downsample": [4, 2, 1], "t_ff": 128, "c_ff": 16, "head_dropout": 0.0, "embed_dropout": 0.0, "t_dropout": 0.0, "c_dropout": 0.0, "gpu_candidates": "0,1", "check_only": false, "check_all": false, "check_device": "cpu", "check_gpu": 0, "check_batch_size": 8, "evaluate_only": false, "n_wells": 3207, "task_name": "long_term_forecast", "factor": 3, "activation": "gelu", "embed": "timeF", "freq": "w", "features": "MS", "usenorm": true}, "weight_initialization": "random from scratch; no historical files or caches used"}
+2026-11-24T07:39:05+00:00 Raw data integrity/scaler audit: 500/3207 wells
+2026-11-24T07:39:13+00:00 Raw data integrity/scaler audit: 1000/3207 wells
+2026-11-24T07:39:21+00:00 Raw data integrity/scaler audit: 1500/3207 wells
+2026-11-24T07:39:29+00:00 Raw data integrity/scaler audit: 2000/3207 wells
+2026-11-24T07:39:37+00:00 Raw data integrity/scaler audit: 2500/3207 wells
+2026-11-24T07:39:45+00:00 Raw data integrity/scaler audit: 3000/3207 wells
+2026-11-24T07:39:49+00:00 {"dataset": "GEMS-GER, local CHANGELOG v5", "raw_dynamic_path": "/mnt/data/ouc1/workspace/huaji_workspace/water/data/GEMS-GER/dynamic", "input_sha256": "d331815ba48ba733d981cf4f540ddbf948840744797d86d37d67abd916ec078e", "well_count": 3207, "weeks_per_well": 1669, "first_date": "1991-01-07", "last_date": "2022-12-26", "features_in_order": ["HYRAS_pr", "HYRAS_tas", "HYRAS_tasmax", "HYRAS_tasmin", "HYRAS_hurs", "DWD_evapo_p", "DWD_evapo_r", "DWD_evapo_fao", "DWD_soil_moist", "DWD_soil_temp5cm", "ERA5_sro", "ERA5_ssro", "ERA5_sdwe", "ERA5_sm", "ERA5_sf", "GWL"], "GWL_flag_is_input": false, "station_mapping": "numeric filename order MW_1->0,...,MW_3207->3206", "scaler_fit_dates": ["1991-01-07", "2007-12-31"], "scaler_fit_weeks": 887, "scaler_ddof": 0, "constant_channel_count": 28, "observed_GWL_values": 5296434, "officially_imputed_GWL_values": 56049, "imputation_caveat": "Full publisher-imputed series retained as specified. Imputation may use information unavailable in real time; its causal availability is not established by this forecasting split audit.", "splits": {"train": {"origins_per_well": 824, "samples": 2642568, "first_origin": "1991-12-30", "last_origin": "2007-10-08", "first_target": "1992-01-06", "last_target": "2007-12-31"}, "validation": {"origins_per_well": 250, "samples": 801750, "first_origin": "2007-12-31", "last_origin": "2012-10-08", "first_target": "2008-01-07", "last_target": "2012-12-31"}, "test": {"origins_per_well": 510, "samples": 1635570, "first_origin": "2012-12-31", "last_origin": "2022-10-03", "first_target": "2013-01-07", "last_target": "2022-12-26"}}, "X_shape": ["Batch", 52, 16], "Y_shape": ["Batch", 12, 1], "in_memory_base_bytes": 386199768, "cache_policy": "raw CSV only; no old cache read, no on-disk cache or expanded windows written"}
+2026-11-24T07:39:49+00:00 PREFLIGHT_PASS {'model': 'Persistence', 'device': 'cpu', 'batch_size': 512, 'parameters': 0, 'input_shape': [512, 52, 16], 'output_shape': [512, 12, 1], 'finite_input_channel_gradient_sums': 'last historical GWL only, as specified', 'checkpoint_roundtrip': 'not applicable', 'peak_cuda_allocated_bytes': None, 'preflight_seconds': 0.18550843838602304, 'provenance': {'source': 'locally implemented classical persistence', 'commit': 'not applicable', 'adaptation': 'none; last historical GWL only'}}
+2026-11-24T07:39:49+00:00 {"environment": {"python_executable": "/home/ouc1/miniconda3/envs/groundwater_huaji/bin/python", "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]", "torch": "2.5.1+cu121", "torch_cuda": "12.1", "cudnn": 90100, "numpy": "2.2.6", "gpu": null, "physical_gpu": null, "CUDA_VISIBLE_DEVICES": "", "PID": 2430386, "PPID": 1, "SID": 2430386, "precision": "float32", "deterministic_algorithms": true, "determinism_mode": "warn-only for unsupported model-specific CUDA operators", "tf32": false, "optimizer": "Adam", "adam_betas": [0.9, 0.999], "adam_epsilon": 0.0001, "loss": "MSE in external standardized GWL space, equal weighting of 12 weeks", "learning_rate_schedule": {"kind": "constant", "initial_lr": 0.001, "eta_min": 0.0, "warmup_epochs_at_initial_lr": 0, "cosine_T_max": null}, "source_code_sha256": {"data_provider/data_loader.py": "ee38824f8da5b0a424e1cf7a983276463013ae7fc0b10c48eaea49871b61d2d6", "layers/attention.py": "e25997a8830260af6fd8c06ca09ce74555c49205f8ff82d23893348a1de0ceb0", "layers/embedding.py": "ff833fc484c3cfe92fb9a16259f458887bdaed0a028649b2bd498efad1a7d18b", "layers/encoder.py": "14bd3f89eabf5c81ede9e7bcc9e9c687fdfb1542e4b47c30ed1e538c2e737340", "layers/nhits.py": "aeb7cb6ac31d046ee92671d53309f3c913a3a91e3a6022a9f8d9cc2546b2abc3", "models/GRU_OHE.py": "d285fa840f0f0d94ad9296d03f78f7c44fc03998b7881846a248f19b27d98185", "models/GlobalLSTM.py": "88fd19432810a2102e95b93337410f6029e3049252681559a51a905f5b3b0b95", "models/NHITS.py": "5b9b36644ba4b0c4d4e66bce0cadecfb1044c82c1191269306c5695de33639a9", "models/PatchTST.py": "a8cd7a1fa2d6c70af861a0dd6171f24704a957826bf87403518a51e4ce877b74", "models/Persistence.py": "0f693db58b889059c7c64ee7099f40a85df96cd7d731faa0cadc7792999fe9b3", "models/XLinear.py": "ac44d3eeffca7b55ae956fbb56470065d76a350cfeeb2d89af182ee3ed7f4fc1", "models/iTransformer.py": "acba929b02bd831bd2278dea7cf43fcf25ab95e1291d9e83fd5f4a5003ade5f7", "train.py": "5baed81befe9e12adb56a17ab6bec70160fe4403c1f38ee82dc701367009c449", "utils/evaluation.py": "083ec789f4babb2d4ab90e42f2862323f04b3e6702ed1e29d28d2ffdfde07faa", "utils/metrics.py": "3f24055d153faec016d5236e786ed6ab3b44c3d1884a348368af3626eea0ed9f", "utils/runtime.py": "87f6080fa75aa1dcd356df882b2050f4df203cdbc77f5755e53dc3fab926b791", "utils/tools.py": "750a8650ffc5e670448f5c156e834a23029703fb4ea7276667d1d32a5cc5f287", "utils/verify.py": "2ed8308746b7756e2f739b02a6fe1d4d1644c34f57aacb63fc4b9eb20b06d735"}}, "provenance": {"source": "locally implemented classical persistence", "commit": "not applicable", "adaptation": "none; last historical GWL only"}, "parameter_count": 0, "full_model_config": {"model": "Persistence", "seq_len": 52, "pred_len": 12, "enc_in": 16, "c_out": 1, "target": "GWL", "seed": 2024, "epochs": 20, "patience": 5, "batch_size": 512, "workers": 2, "learning_rate": 0.001, "minimum_lr": 0.0, "adam_epsilon": 0.0001, "hidden_size": 128, "num_layers": 1, "dropout": 0.1, "d_model": 128, "d_ff": 256, "e_layers": 2, "n_heads": 8, "patch_len": 16, "stride": 8, "mlp_width": 512, "pool_kernels": [2, 2, 1], "freq_downsample": [4, 2, 1], "t_ff": 128, "c_ff": 16, "head_dropout": 0.0, "embed_dropout": 0.0, "t_dropout": 0.0, "c_dropout": 0.0, "gpu_candidates": "0,1", "check_only": false, "check_all": false, "check_device": "cpu", "check_gpu": 0, "check_batch_size": 8, "evaluate_only": false, "n_wells": 3207, "task_name": "long_term_forecast", "factor": 3, "activation": "gelu", "embed": "timeF", "freq": "w", "features": "MS", "usenorm": true}}
+2026-11-24T07:39:49+00:00 MODEL_STRUCTURE
+Persistence()
+2026-11-24T07:39:50+00:00 Test evaluation progress: 500/3207 wells, elapsed_s=0.62
+2026-11-24T07:39:50+00:00 Test evaluation progress: 1000/3207 wells, elapsed_s=1.24
+2026-11-24T07:39:51+00:00 Test evaluation progress: 1500/3207 wells, elapsed_s=1.85
+2026-11-24T07:39:51+00:00 Test evaluation progress: 2000/3207 wells, elapsed_s=2.46
+2026-11-24T07:39:52+00:00 Test evaluation progress: 2500/3207 wells, elapsed_s=3.07
+2026-11-24T07:39:53+00:00 Test evaluation progress: 3000/3207 wells, elapsed_s=3.69
+2026-11-24T07:39:53+00:00 TEST_EVALUATION_COMPLETE wells=3207 origins_per_well=510 target_pairs=19626840 seconds=3.941
+2026-11-24T07:39:53+00:00 Aggregation: equal-weight per-well scores; no pooling across wells, no negative-NSE clipping, no origin/lead de-duplication. R2 is squared Pearson correlation.
+2026-11-24T07:39:53+00:00 
+Joint Horizon Evaluation (Median)
+2026-11-24T07:39:53+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-24T07:39:53+00:00 1             0.96128374    0.04026611    0.06043296    0.96163621
+2026-11-24T07:39:53+00:00 4             0.86959484    0.07367937    0.10684631    0.87368487
+2026-11-24T07:39:53+00:00 8             0.71252492    0.10837027    0.15278103    0.73326919
+2026-11-24T07:39:53+00:00 12            0.54475845    0.13749883    0.18882115    0.59733677
+2026-11-24T07:39:53+00:00 
+Joint Horizon Evaluation (Mean)
+2026-11-24T07:39:53+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-24T07:39:53+00:00 1             0.90671344    0.06611146    0.10341596    0.91450260
+2026-11-24T07:39:53+00:00 4             0.78846561    0.11541630    0.17162552    0.81384925
+2026-11-24T07:39:53+00:00 8             0.63478722    0.16417772    0.23627341    0.69319519
+2026-11-24T07:39:53+00:00 12            0.48231301    0.20391402    0.28696278    0.58538562
+2026-11-24T07:39:53+00:00 
+Joint Horizon Evaluation (Valid Wells)
+2026-11-24T07:39:53+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-24T07:39:53+00:00 1                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 4                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 8                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 12                  3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 
+Individual Lead-Time Evaluation (Median)
+2026-11-24T07:39:53+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-24T07:39:53+00:00 1             0.96128374    0.04026611    0.06043296    0.96163621
+2026-11-24T07:39:53+00:00 2             0.90660309    0.06477553    0.09207192    0.90888923
+2026-11-24T07:39:53+00:00 3             0.84197609    0.08502111    0.11725957    0.84842631
+2026-11-24T07:39:53+00:00 4             0.77009414    0.10358901    0.13841500    0.78266604
+2026-11-24T07:39:53+00:00 5             0.68941763    0.12113984    0.15965674    0.71253700
+2026-11-24T07:39:53+00:00 6             0.60192142    0.13672902    0.17763102    0.64138556
+2026-11-24T07:39:53+00:00 7             0.51741608    0.15054526    0.19405255    0.57600489
+2026-11-24T07:39:53+00:00 8             0.43333582    0.16270373    0.21001583    0.51597772
+2026-11-24T07:39:53+00:00 9             0.34283624    0.17511484    0.22484508    0.45260444
+2026-11-24T07:39:53+00:00 10            0.25072703    0.18607039    0.23815920    0.39293122
+2026-11-24T07:39:53+00:00 11            0.16243533    0.19715742    0.25088877    0.34187405
+2026-11-24T07:39:53+00:00 12            0.07869501    0.20775697    0.26233704    0.29570802
+2026-11-24T07:39:53+00:00 
+Individual Lead-Time Evaluation (Mean)
+2026-11-24T07:39:53+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-24T07:39:53+00:00 1             0.90671344    0.06611146    0.10341596    0.91450260
+2026-11-24T07:39:53+00:00 2             0.82596671    0.10322078    0.15096716    0.84569027
+2026-11-24T07:39:53+00:00 3             0.74862974    0.13321853    0.18793712    0.78347189
+2026-11-24T07:39:53+00:00 4             0.67206044    0.15911443    0.21969700    0.72447265
+2026-11-24T07:39:53+00:00 5             0.59557030    0.18255484    0.24813920    0.66778505
+2026-11-24T07:39:53+00:00 6             0.51783480    0.20392443    0.27379440    0.61410634
+2026-11-24T07:39:53+00:00 7             0.44139863    0.22340117    0.29692289    0.56440879
+2026-11-24T07:39:53+00:00 8             0.36494339    0.24187612    0.31851268    0.51742442
+2026-11-24T07:39:53+00:00 9             0.28786147    0.25935927    0.33874031    0.47337633
+2026-11-24T07:39:53+00:00 10            0.21169976    0.27599395    0.35766074    0.43283610
+2026-11-24T07:39:53+00:00 11            0.13452705    0.29173455    0.37554436    0.39570767
+2026-11-24T07:39:53+00:00 12            0.06159561    0.30645875    0.39189661    0.36313676
+2026-11-24T07:39:53+00:00 
+Individual Lead-Time Evaluation (Valid Wells)
+2026-11-24T07:39:53+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-24T07:39:53+00:00 1                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 2                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 3                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 4                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 5                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 6                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 7                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 8                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 9                   3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 10                  3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 11                  3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 12                  3207          3207          3207          3207
+2026-11-24T07:39:53+00:00 {"status": "EXPERIMENT_COMPLETE", "model": "Persistence", "median_joint12_NSE": 0.5447584454870997, "total_wall_seconds": 55.92349165212363, "peak_parent_process_RSS_bytes": 918548480, "peak_cuda_allocated_bytes": null}
+
+2026-11-24T07:59:57+00:00 STATISTICS_EXTENSION: add Min/Max of per-well metrics for all 16 scopes. Original log preserved; all 32 existing Mean/Median rows independently recomputed and unchanged within 8-decimal logging precision. No training performed.
+Raw input digest: d331815ba48ba733d981cf4f540ddbf948840744797d86d37d67abd916ec078e
+NSE/MAE/RMSE/Pearson R2 Min/Max use the same 3207 wells and original-unit 510x12 forecasts; every metric has 3207 valid wells in every scope.
+
+Joint Horizon Evaluation (Min)
+Horizon              NSE           MAE          RMSE            R2
+1            -0.84580954    0.00293892    0.00448908    0.00675253
+4            -0.88007429    0.00548831    0.00797801    0.00437850
+8            -0.92686509    0.00859356    0.01211597    0.00231445
+12           -0.92709255    0.01045845    0.01396623    0.00254310
+
+Joint Horizon Evaluation (Max)
+Horizon              NSE           MAE          RMSE            R2
+1             0.99988987    4.26493383    7.22764355    0.99992828
+4             0.99928962    5.81544048    9.12021954    0.99953088
+8             0.99788609    6.94920687   10.40534521    0.99873269
+12            0.99584141    7.84600727   11.36455859    0.99760728
+
+Individual Lead-Time Evaluation (Min)
+Lead                 NSE           MAE          RMSE            R2
+1            -0.84580954    0.00293892    0.00448908    0.00675253
+2            -0.91020364    0.00484758    0.00681399    0.00256673
+3            -0.79049315    0.00631263    0.00868564    0.01241346
+4            -0.97384183    0.00785412    0.01060998    0.00041694
+5            -0.97615996    0.00932130    0.01243728    0.00014506
+6            -1.08556255    0.01067087    0.01394736    0.00000704
+7            -1.14562929    0.01109944    0.01447705    0.00000051
+8            -1.21343388    0.01156443    0.01504192    0.00000650
+9            -1.15719282    0.01196499    0.01564759    0.00000151
+10           -1.21819726    0.01262885    0.01643140    0.00001155
+11           -1.23299084    0.01314846    0.01717189    0.00000037
+12           -1.25561544    0.01354622    0.01778180    0.00000775
+
+Individual Lead-Time Evaluation (Max)
+Lead                 NSE           MAE          RMSE            R2
+1             0.99988987    4.26493383    7.22764355    0.99992828
+2             0.99960355    5.53625741    8.80671454    0.99975734
+3             0.99914908    6.49620074    9.75953772    0.99950620
+4             0.99856208    6.96436994   10.37631865    0.99923073
+5             0.99787602    7.45440074   10.87434711    0.99892056
+6             0.99704721    7.99656051   11.46569262    0.99855651
+7             0.99608968    8.20524155   11.66844451    0.99814442
+8             0.99501899    8.67569027   12.14865938    0.99769677
+9             0.99382817    9.00868739   12.53377605    0.99721571
+10            0.99253310    9.48501833   12.91421473    0.99670961
+11            0.99108227    9.96304411   13.22374730    0.99614510
+12            0.98989014   10.53502278   13.73246491    0.99555811
+MIN_MAX_BACKFILL_COMPLETE; original_log_prefix_sha256=493a45aeb00083c5953475058ef60aa4f9cdd0343304d7e0c69abe5121529c78

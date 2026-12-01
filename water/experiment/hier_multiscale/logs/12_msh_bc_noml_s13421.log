@@ -1,0 +1,345 @@
+2026-11-30T15:25:44+00:00 EXPERIMENT_SUBMITTED exp=hier_multiscale pid=2770823
+2026-11-30T15:25:44+00:00 {"config": {"exp_dir": "experiment/hier_multiscale", "checkpoint": "/mnt/data/ouc1/workspace/huaji_workspace/water/experiment/hier_multiscale/checkpoints/12_msh_bc_noml_s13421.checkpoint", "lock_file": "experiment/hier_multiscale/scripts/12_msh_bc_noml_s13421.sh", "seq_len": 52, "pred_len": 12, "enc_in": 16, "c_out": 1, "target": "GWL", "seed": 2024, "epochs": 20, "patience": 5, "batch_size": 512, "workers": 2, "learning_rate": 0.001, "minimum_lr": 0.0, "lr_schedule": "cosine", "adam_epsilon": 0.0001, "weight_decay": 0.0001, "grad_clip": 0.0, "hidden_size": 128, "num_layers": 1, "dropout": 0.2, "model_kwargs": "{\"d_model\": 128, \"gwl_hidden_size\": 64, \"n_heads\": 4, \"d_ff\": 256, \"scales\": [13, 4, 2, 1], \"regime_scale\": 2.0, \"use_met_lstm\": false, \"use_backcast\": true}", "strict_determinism": true, "gpu_candidates": "1", "eval_split": "both", "evaluate_only": false, "check_only": false, "check_device": "cpu", "check_gpu": 0, "check_batch_size": 8, "extra": {"d_model": 128, "gwl_hidden_size": 64, "n_heads": 4, "d_ff": 256, "scales": [13, 4, 2, 1], "regime_scale": 2.0, "use_met_lstm": false, "use_backcast": true}, "d_model": 128, "gwl_hidden_size": 64, "n_heads": 4, "d_ff": 256, "scales": [13, 4, 2, 1], "regime_scale": 2.0, "use_met_lstm": false, "use_backcast": true}, "exp_dir": "/mnt/data/ouc1/workspace/huaji_workspace/water/experiment/hier_multiscale", "checkpoint": "/mnt/data/ouc1/workspace/huaji_workspace/water/experiment/hier_multiscale/checkpoints/12_msh_bc_noml_s13421.checkpoint"}
+2026-11-30T15:25:51+00:00 Raw data integrity/scaler audit: 500/3207 wells
+2026-11-30T15:25:57+00:00 Raw data integrity/scaler audit: 1000/3207 wells
+2026-11-30T15:26:04+00:00 Raw data integrity/scaler audit: 1500/3207 wells
+2026-11-30T15:26:10+00:00 Raw data integrity/scaler audit: 2000/3207 wells
+2026-11-30T15:26:16+00:00 Raw data integrity/scaler audit: 2500/3207 wells
+2026-11-30T15:26:23+00:00 Raw data integrity/scaler audit: 3000/3207 wells
+2026-11-30T15:26:26+00:00 {"dataset": "GEMS-GER, local CHANGELOG v5", "raw_dynamic_path": "/mnt/data/ouc1/workspace/huaji_workspace/water/data/GEMS-GER/dynamic", "input_sha256": "d331815ba48ba733d981cf4f540ddbf948840744797d86d37d67abd916ec078e", "well_count": 3207, "weeks_per_well": 1669, "first_date": "1991-01-07", "last_date": "2022-12-26", "features_in_order": ["HYRAS_pr", "HYRAS_tas", "HYRAS_tasmax", "HYRAS_tasmin", "HYRAS_hurs", "DWD_evapo_p", "DWD_evapo_r", "DWD_evapo_fao", "DWD_soil_moist", "DWD_soil_temp5cm", "ERA5_sro", "ERA5_ssro", "ERA5_sdwe", "ERA5_sm", "ERA5_sf", "GWL"], "GWL_flag_is_input": false, "well_id_is_input": false, "static_features_is_input": false, "scaler_fit_dates": ["1991-01-07", "2007-12-31"], "scaler_fit_weeks": 887, "scaler_ddof": 0, "constant_channel_count": 28, "observed_GWL_values": 5296434, "officially_imputed_GWL_values": 56049, "splits": {"train": {"origins_per_well": 824, "samples": 2642568, "first_origin": "1991-12-30", "last_origin": "2007-10-08", "first_target": "1992-01-06", "last_target": "2007-12-31"}, "validation": {"origins_per_well": 250, "samples": 801750, "first_origin": "2007-12-31", "last_origin": "2012-10-08", "first_target": "2008-01-07", "last_target": "2012-12-31"}, "test": {"origins_per_well": 510, "samples": 1635570, "first_origin": "2012-12-31", "last_origin": "2022-10-03", "first_target": "2013-01-07", "last_target": "2022-12-26"}}, "X_shape": ["Batch", 52, 16], "Y_shape": ["Batch", 12, 1], "in_memory_base_bytes": 386199768}
+2026-11-30T15:26:26+00:00 QUEUED pid=2770823 waiting for idle GPU in [1]; no training started
+2026-11-30T15:26:32+00:00 WAITING_FOR_GPU pid=2770823 inventory=[{'index': 0, 'uuid': 'GPU-afe9ab78-ec0f-74a9-11d0-4e5a29eb247a', 'name': 'NVIDIA GeForce RTX 3090', 'utilization_percent': 2, 'free_MiB': 24125, 'compute_PIDs': []}, {'index': 1, 'uuid': 'GPU-bb251b36-4e50-5e49-3e69-0e3569c71a94', 'name': 'NVIDIA GeForce RTX 3090', 'utilization_percent': 0, 'free_MiB': 24125, 'compute_PIDs': []}]
+2026-11-30T15:26:46+00:00 GPU_GRANTED pid=2770823 physical_index=1 uuid=GPU-bb251b36-4e50-5e49-3e69-0e3569c71a94 CUDA_VISIBLE_DEVICES=GPU-bb251b36-4e50-5e49-3e69-0e3569c71a94
+2026-11-30T15:26:47+00:00 {"preflight": "PASS", "exp_dir": "/mnt/data/ouc1/workspace/huaji_workspace/water/experiment/hier_multiscale", "device": "cuda", "trainable_parameters": 1340477, "params_with_finite_grad": 1340477, "provenance": {"experiment": "hier_multiscale", "base": "experiment/storage_multiscale (12_planB_ms_hier: Val MSE 0.3512, Test Med NSE 0.6876)", "change": "Modularize Plan B with configurable scales (supporting quarterly s=13 trend), optional coarse-to-fine endogenous backcast residual subtraction, and optional met_lstm switch for clean single-variable ablation and speedup", "inputs": "16 pure dynamic channels (no well_id, no static features, no handcrafted features)"}}
+2026-11-30T15:26:48+00:00 {"trainable_parameters": 1340477, "provenance": {"experiment": "hier_multiscale", "base": "experiment/storage_multiscale (12_planB_ms_hier: Val MSE 0.3512, Test Med NSE 0.6876)", "change": "Modularize Plan B with configurable scales (supporting quarterly s=13 trend), optional coarse-to-fine endogenous backcast residual subtraction, and optional met_lstm switch for clean single-variable ablation and speedup", "inputs": "16 pure dynamic channels (no well_id, no static features, no handcrafted features)"}}
+2026-11-30T15:26:48+00:00 {"python_executable": "/home/ouc1/miniconda3/envs/groundwater_huaji/bin/python", "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]", "torch": "2.5.1+cu121", "torch_cuda": "12.1", "cudnn": 90100, "numpy": "2.2.6", "gpu": "NVIDIA GeForce RTX 3090", "physical_gpu": {"index": 1, "uuid": "GPU-bb251b36-4e50-5e49-3e69-0e3569c71a94", "name": "NVIDIA GeForce RTX 3090", "utilization_percent": 2, "free_MiB": 24125, "compute_PIDs": []}, "CUDA_VISIBLE_DEVICES": "GPU-bb251b36-4e50-5e49-3e69-0e3569c71a94", "PID": 2770823, "precision": "float32", "tf32": false, "strict_determinism": true, "optimizer": "Adam", "adam_betas": [0.9, 0.999], "adam_epsilon": 0.0001, "weight_decay": 0.0001, "grad_clip": 0.0, "loss": "MSE in external standardized GWL space, equal weighting of 12 weeks", "lr_schedule": "cosine", "source_code_sha256": {"train.py": "4932d64beb518393d9aa3c9d3297f96eff38d7e8063f0ac86f24568f689ddd26", "data_provider/data_loader.py": "ed0424c0dedf774cf1d7a6ebef188669e4ad03d58abd9f2508a33d89cff4af2e", "utils/metrics.py": "5c3fc7d615caa57741f9ec23acbd0d3422fdf8ccca343999324e76f5879ebc77", "utils/tools.py": "2bc68f1c6588616e13b35764626618335439af2391826f83de32962b94a8fc3b", "experiment/hier_multiscale/model.py": "e1def6667e897d6115333943c0f4d44ec02ac5da7457e66da6bbe3833ba9ed55"}}
+2026-11-30T15:28:16+00:00 TRAIN_PROGRESS epoch=1/20 batch=1000/5162 elapsed_s=87.89
+2026-11-30T15:29:44+00:00 TRAIN_PROGRESS epoch=1/20 batch=2000/5162 elapsed_s=175.21
+2026-11-30T15:31:11+00:00 TRAIN_PROGRESS epoch=1/20 batch=3000/5162 elapsed_s=262.35
+2026-11-30T15:32:38+00:00 TRAIN_PROGRESS epoch=1/20 batch=4000/5162 elapsed_s=349.96
+2026-11-30T15:34:07+00:00 TRAIN_PROGRESS epoch=1/20 batch=5000/5162 elapsed_s=438.38
+2026-11-30T15:34:55+00:00 {"epoch": 1, "training_MSE": 0.20600845299896392, "validation_MSE": 0.38859612280880346, "learning_rate": 0.001, "best_epoch": 1, "best_validation_MSE": 0.38859612280880346, "saved_best_checkpoint": true, "early_stopping_stale": 0, "early_stopping_patience": 5, "epoch_seconds": 486.1330787381157}
+2026-11-30T15:36:23+00:00 TRAIN_PROGRESS epoch=2/20 batch=1000/5162 elapsed_s=88.03
+2026-11-30T15:37:50+00:00 TRAIN_PROGRESS epoch=2/20 batch=2000/5162 elapsed_s=175.85
+2026-11-30T15:39:17+00:00 TRAIN_PROGRESS epoch=2/20 batch=3000/5162 elapsed_s=262.74
+2026-11-30T15:40:44+00:00 TRAIN_PROGRESS epoch=2/20 batch=4000/5162 elapsed_s=349.77
+2026-11-30T15:42:11+00:00 TRAIN_PROGRESS epoch=2/20 batch=5000/5162 elapsed_s=436.60
+2026-11-30T15:42:59+00:00 {"epoch": 2, "training_MSE": 0.18217712484280763, "validation_MSE": 0.38672034781381176, "learning_rate": 0.0009938441702975688, "best_epoch": 2, "best_validation_MSE": 0.38672034781381176, "saved_best_checkpoint": true, "early_stopping_stale": 0, "early_stopping_patience": 5, "epoch_seconds": 484.1682730484754}
+2026-11-30T15:44:27+00:00 TRAIN_PROGRESS epoch=3/20 batch=1000/5162 elapsed_s=87.91
+2026-11-30T15:45:55+00:00 TRAIN_PROGRESS epoch=3/20 batch=2000/5162 elapsed_s=176.06
+2026-11-30T15:47:22+00:00 TRAIN_PROGRESS epoch=3/20 batch=3000/5162 elapsed_s=263.09
+2026-11-30T15:48:49+00:00 TRAIN_PROGRESS epoch=3/20 batch=4000/5162 elapsed_s=350.34
+2026-11-30T15:50:16+00:00 TRAIN_PROGRESS epoch=3/20 batch=5000/5162 elapsed_s=437.31
+2026-11-30T15:51:03+00:00 {"epoch": 3, "training_MSE": 0.1767524892167556, "validation_MSE": 0.3819690056869988, "learning_rate": 0.0009755282581475768, "best_epoch": 3, "best_validation_MSE": 0.3819690056869988, "saved_best_checkpoint": true, "early_stopping_stale": 0, "early_stopping_patience": 5, "epoch_seconds": 484.7270902628079}
+2026-11-30T15:52:31+00:00 TRAIN_PROGRESS epoch=4/20 batch=1000/5162 elapsed_s=87.44
+2026-11-30T15:53:58+00:00 TRAIN_PROGRESS epoch=4/20 batch=2000/5162 elapsed_s=174.49
+2026-11-30T15:55:27+00:00 TRAIN_PROGRESS epoch=4/20 batch=3000/5162 elapsed_s=263.85
+2026-11-30T15:56:55+00:00 TRAIN_PROGRESS epoch=4/20 batch=4000/5162 elapsed_s=351.10
+2026-11-30T15:58:22+00:00 TRAIN_PROGRESS epoch=4/20 batch=5000/5162 elapsed_s=438.09
+2026-11-30T15:59:11+00:00 {"epoch": 4, "training_MSE": 0.17336527996895718, "validation_MSE": 0.39248170487176254, "learning_rate": 0.0009455032620941839, "best_epoch": 3, "best_validation_MSE": 0.3819690056869988, "saved_best_checkpoint": false, "early_stopping_stale": 1, "early_stopping_patience": 5, "epoch_seconds": 487.99858796596527}
+2026-11-30T16:00:40+00:00 TRAIN_PROGRESS epoch=5/20 batch=1000/5162 elapsed_s=88.10
+2026-11-30T16:02:07+00:00 TRAIN_PROGRESS epoch=5/20 batch=2000/5162 elapsed_s=175.48
+2026-11-30T16:03:35+00:00 TRAIN_PROGRESS epoch=5/20 batch=3000/5162 elapsed_s=263.06
+2026-11-30T16:05:02+00:00 TRAIN_PROGRESS epoch=5/20 batch=4000/5162 elapsed_s=350.51
+2026-11-30T16:06:29+00:00 TRAIN_PROGRESS epoch=5/20 batch=5000/5162 elapsed_s=437.55
+2026-11-30T16:07:20+00:00 {"epoch": 5, "training_MSE": 0.17098739590238252, "validation_MSE": 0.37856822640509674, "learning_rate": 0.0009045084971874737, "best_epoch": 5, "best_validation_MSE": 0.37856822640509674, "saved_best_checkpoint": true, "early_stopping_stale": 0, "early_stopping_patience": 5, "epoch_seconds": 488.54964005947113}
+2026-11-30T16:08:47+00:00 TRAIN_PROGRESS epoch=6/20 batch=1000/5162 elapsed_s=87.11
+2026-11-30T16:10:14+00:00 TRAIN_PROGRESS epoch=6/20 batch=2000/5162 elapsed_s=174.12
+2026-11-30T16:11:41+00:00 TRAIN_PROGRESS epoch=6/20 batch=3000/5162 elapsed_s=261.05
+2026-11-30T16:13:08+00:00 TRAIN_PROGRESS epoch=6/20 batch=4000/5162 elapsed_s=348.33
+2026-11-30T16:14:35+00:00 TRAIN_PROGRESS epoch=6/20 batch=5000/5162 elapsed_s=435.21
+2026-11-30T16:15:26+00:00 {"epoch": 6, "training_MSE": 0.1689060706683809, "validation_MSE": 0.3886325965884135, "learning_rate": 0.0008535533905932737, "best_epoch": 5, "best_validation_MSE": 0.37856822640509674, "saved_best_checkpoint": false, "early_stopping_stale": 1, "early_stopping_patience": 5, "epoch_seconds": 486.0173910846934}
+2026-11-30T16:16:53+00:00 TRAIN_PROGRESS epoch=7/20 batch=1000/5162 elapsed_s=87.17
+2026-11-30T16:18:18+00:00 TRAIN_PROGRESS epoch=7/20 batch=2000/5162 elapsed_s=172.26
+2026-11-30T16:19:42+00:00 TRAIN_PROGRESS epoch=7/20 batch=3000/5162 elapsed_s=255.77
+2026-11-30T16:21:07+00:00 TRAIN_PROGRESS epoch=7/20 batch=4000/5162 elapsed_s=341.17
+2026-11-30T16:22:32+00:00 TRAIN_PROGRESS epoch=7/20 batch=5000/5162 elapsed_s=426.32
+2026-11-30T16:23:21+00:00 {"epoch": 7, "training_MSE": 0.16719452872603083, "validation_MSE": 0.3824878686605972, "learning_rate": 0.0007938926261462366, "best_epoch": 5, "best_validation_MSE": 0.37856822640509674, "saved_best_checkpoint": false, "early_stopping_stale": 2, "early_stopping_patience": 5, "epoch_seconds": 475.16064139455557}
+2026-11-30T16:24:46+00:00 TRAIN_PROGRESS epoch=8/20 batch=1000/5162 elapsed_s=84.84
+2026-11-30T16:26:11+00:00 TRAIN_PROGRESS epoch=8/20 batch=2000/5162 elapsed_s=169.88
+2026-11-30T16:27:37+00:00 TRAIN_PROGRESS epoch=8/20 batch=3000/5162 elapsed_s=255.82
+2026-11-30T16:29:04+00:00 TRAIN_PROGRESS epoch=8/20 batch=4000/5162 elapsed_s=342.60
+2026-11-30T16:30:31+00:00 TRAIN_PROGRESS epoch=8/20 batch=5000/5162 elapsed_s=429.91
+2026-11-30T16:31:18+00:00 {"epoch": 8, "training_MSE": 0.1655619370102376, "validation_MSE": 0.38517241533529856, "learning_rate": 0.0007269952498697733, "best_epoch": 5, "best_validation_MSE": 0.37856822640509674, "saved_best_checkpoint": false, "early_stopping_stale": 3, "early_stopping_patience": 5, "epoch_seconds": 476.9517693100497}
+2026-11-30T16:32:46+00:00 TRAIN_PROGRESS epoch=9/20 batch=1000/5162 elapsed_s=87.49
+2026-11-30T16:34:12+00:00 TRAIN_PROGRESS epoch=9/20 batch=2000/5162 elapsed_s=174.37
+2026-11-30T16:35:37+00:00 TRAIN_PROGRESS epoch=9/20 batch=3000/5162 elapsed_s=258.74
+2026-11-30T16:37:03+00:00 TRAIN_PROGRESS epoch=9/20 batch=4000/5162 elapsed_s=344.64
+2026-11-30T16:38:30+00:00 TRAIN_PROGRESS epoch=9/20 batch=5000/5162 elapsed_s=432.34
+2026-11-30T16:39:24+00:00 {"epoch": 9, "training_MSE": 0.16380741065915058, "validation_MSE": 0.3817293808130011, "learning_rate": 0.0006545084971874737, "best_epoch": 5, "best_validation_MSE": 0.37856822640509674, "saved_best_checkpoint": false, "early_stopping_stale": 4, "early_stopping_patience": 5, "epoch_seconds": 485.5939827673137}
+2026-11-30T16:40:51+00:00 TRAIN_PROGRESS epoch=10/20 batch=1000/5162 elapsed_s=87.19
+2026-11-30T16:42:18+00:00 TRAIN_PROGRESS epoch=10/20 batch=2000/5162 elapsed_s=174.59
+2026-11-30T16:43:45+00:00 TRAIN_PROGRESS epoch=10/20 batch=3000/5162 elapsed_s=261.47
+2026-11-30T16:45:12+00:00 TRAIN_PROGRESS epoch=10/20 batch=4000/5162 elapsed_s=347.95
+2026-11-30T16:46:39+00:00 TRAIN_PROGRESS epoch=10/20 batch=5000/5162 elapsed_s=435.33
+2026-11-30T16:47:26+00:00 {"epoch": 10, "training_MSE": 0.16225609522412, "validation_MSE": 0.3726963906866306, "learning_rate": 0.0005782172325201155, "best_epoch": 10, "best_validation_MSE": 0.3726963906866306, "saved_best_checkpoint": true, "early_stopping_stale": 0, "early_stopping_patience": 5, "epoch_seconds": 482.0102184051648}
+2026-11-30T16:48:53+00:00 TRAIN_PROGRESS epoch=11/20 batch=1000/5162 elapsed_s=87.22
+2026-11-30T16:50:20+00:00 TRAIN_PROGRESS epoch=11/20 batch=2000/5162 elapsed_s=174.44
+2026-11-30T16:51:49+00:00 TRAIN_PROGRESS epoch=11/20 batch=3000/5162 elapsed_s=263.75
+2026-11-30T16:53:17+00:00 TRAIN_PROGRESS epoch=11/20 batch=4000/5162 elapsed_s=350.81
+2026-11-30T16:54:44+00:00 TRAIN_PROGRESS epoch=11/20 batch=5000/5162 elapsed_s=438.56
+2026-11-30T16:55:32+00:00 {"epoch": 11, "training_MSE": 0.1604096039359479, "validation_MSE": 0.3866246693710088, "learning_rate": 0.0005, "best_epoch": 10, "best_validation_MSE": 0.3726963906866306, "saved_best_checkpoint": false, "early_stopping_stale": 1, "early_stopping_patience": 5, "epoch_seconds": 486.23415585421026}
+2026-11-30T16:57:00+00:00 TRAIN_PROGRESS epoch=12/20 batch=1000/5162 elapsed_s=87.97
+2026-11-30T16:58:28+00:00 TRAIN_PROGRESS epoch=12/20 batch=2000/5162 elapsed_s=175.55
+2026-11-30T16:59:55+00:00 TRAIN_PROGRESS epoch=12/20 batch=3000/5162 elapsed_s=263.07
+2026-11-30T17:01:23+00:00 TRAIN_PROGRESS epoch=12/20 batch=4000/5162 elapsed_s=350.81
+2026-11-30T17:02:50+00:00 TRAIN_PROGRESS epoch=12/20 batch=5000/5162 elapsed_s=437.82
+2026-11-30T17:03:37+00:00 {"epoch": 12, "training_MSE": 0.15849038075503188, "validation_MSE": 0.383470469043189, "learning_rate": 0.0004217827674798847, "best_epoch": 10, "best_validation_MSE": 0.3726963906866306, "saved_best_checkpoint": false, "early_stopping_stale": 2, "early_stopping_patience": 5, "epoch_seconds": 485.05670871865004}
+2026-11-30T17:05:05+00:00 TRAIN_PROGRESS epoch=13/20 batch=1000/5162 elapsed_s=88.47
+2026-11-30T17:06:33+00:00 TRAIN_PROGRESS epoch=13/20 batch=2000/5162 elapsed_s=176.08
+2026-11-30T17:08:00+00:00 TRAIN_PROGRESS epoch=13/20 batch=3000/5162 elapsed_s=263.42
+2026-11-30T17:09:28+00:00 TRAIN_PROGRESS epoch=13/20 batch=4000/5162 elapsed_s=350.53
+2026-11-30T17:10:55+00:00 TRAIN_PROGRESS epoch=13/20 batch=5000/5162 elapsed_s=437.48
+2026-11-30T17:11:42+00:00 {"epoch": 13, "training_MSE": 0.1565828279402988, "validation_MSE": 0.3811723307796546, "learning_rate": 0.00034549150281252633, "best_epoch": 10, "best_validation_MSE": 0.3726963906866306, "saved_best_checkpoint": false, "early_stopping_stale": 3, "early_stopping_patience": 5, "epoch_seconds": 484.8657157057896}
+2026-11-30T17:13:07+00:00 TRAIN_PROGRESS epoch=14/20 batch=1000/5162 elapsed_s=85.24
+2026-11-30T17:14:34+00:00 TRAIN_PROGRESS epoch=14/20 batch=2000/5162 elapsed_s=172.57
+2026-11-30T17:16:02+00:00 TRAIN_PROGRESS epoch=14/20 batch=3000/5162 elapsed_s=259.82
+2026-11-30T17:17:30+00:00 TRAIN_PROGRESS epoch=14/20 batch=4000/5162 elapsed_s=347.88
+2026-11-30T17:18:57+00:00 TRAIN_PROGRESS epoch=14/20 batch=5000/5162 elapsed_s=435.46
+2026-11-30T17:19:44+00:00 {"epoch": 14, "training_MSE": 0.15458871603478896, "validation_MSE": 0.3782416544636593, "learning_rate": 0.00027300475013022663, "best_epoch": 10, "best_validation_MSE": 0.3726963906866306, "saved_best_checkpoint": false, "early_stopping_stale": 4, "early_stopping_patience": 5, "epoch_seconds": 482.02685765363276}
+2026-11-30T17:21:11+00:00 TRAIN_PROGRESS epoch=15/20 batch=1000/5162 elapsed_s=87.17
+2026-11-30T17:22:38+00:00 TRAIN_PROGRESS epoch=15/20 batch=2000/5162 elapsed_s=174.18
+2026-11-30T17:24:05+00:00 TRAIN_PROGRESS epoch=15/20 batch=3000/5162 elapsed_s=261.26
+2026-11-30T17:25:32+00:00 TRAIN_PROGRESS epoch=15/20 batch=4000/5162 elapsed_s=348.51
+2026-11-30T17:27:00+00:00 TRAIN_PROGRESS epoch=15/20 batch=5000/5162 elapsed_s=435.81
+2026-11-30T17:27:47+00:00 {"epoch": 15, "training_MSE": 0.1526037694932966, "validation_MSE": 0.3807518015788879, "learning_rate": 0.00020610737385376348, "best_epoch": 10, "best_validation_MSE": 0.3726963906866306, "saved_best_checkpoint": false, "early_stopping_stale": 5, "early_stopping_patience": 5, "epoch_seconds": 482.8358432613313}
+2026-11-30T17:27:47+00:00 EARLY_STOPPING triggered: 5 consecutive epochs without validation improvement
+2026-11-30T17:27:47+00:00 {"status": "TRAINING_COMPLETE", "epochs_run": 15, "best_epoch": 10, "best_validation_MSE": 0.3726963906866306, "early_stopping_triggered": true, "training_seconds": 7258.332653451711, "minimum_executed_learning_rate": 0.00020610737385376348, "peak_training_cuda_allocated_bytes": 556748288, "peak_training_cuda_reserved_bytes": 633339904, "peak_parent_process_RSS_bytes": 1719521280, "checkpoint_sha256": "822bf164a51ac3d079eaeefe9d2c3b881e3b815a83e3c606f180f782e051a517"}
+2026-11-30T17:27:47+00:00 LOAD_BEST epoch=10 validation_MSE=0.372696390687 sha256=822bf164a51ac3d079eaeefe9d2c3b881e3b815a83e3c606f180f782e051a517
+2026-11-30T17:27:58+00:00 VALIDATION evaluation progress: 500/3207 wells, elapsed_s=10.60
+2026-11-30T17:28:08+00:00 VALIDATION evaluation progress: 1000/3207 wells, elapsed_s=21.17
+2026-11-30T17:28:19+00:00 VALIDATION evaluation progress: 1500/3207 wells, elapsed_s=31.69
+2026-11-30T17:28:29+00:00 VALIDATION evaluation progress: 2000/3207 wells, elapsed_s=42.20
+2026-11-30T17:28:40+00:00 VALIDATION evaluation progress: 2500/3207 wells, elapsed_s=52.76
+2026-11-30T17:28:50+00:00 VALIDATION evaluation progress: 3000/3207 wells, elapsed_s=63.32
+2026-11-30T17:28:55+00:00 VALIDATION_EVALUATION_COMPLETE wells=3207 origins_per_well=250 target_pairs=9621000 seconds=67.686
+2026-11-30T17:28:55+00:00 [VALIDATION] Aggregation: equal-weight per-well scores; no pooling across wells, no negative-NSE clipping, no origin/lead de-duplication. R2 is squared Pearson correlation.
+2026-11-30T17:28:55+00:00 
+[VALIDATION] Joint Horizon Evaluation (Min)
+2026-11-30T17:28:55+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-30T17:28:55+00:00 1            -0.50455650    0.00377402    0.00508795    0.00989215
+2026-11-30T17:28:55+00:00 4            -0.51814294    0.00785439    0.01114201    0.00001768
+2026-11-30T17:28:55+00:00 8            -1.00724969    0.01107951    0.01571321    0.00020703
+2026-11-30T17:28:55+00:00 12           -1.60036699    0.01360243    0.01840260    0.00000441
+2026-11-30T17:28:55+00:00 
+[VALIDATION] Joint Horizon Evaluation (Mean)
+2026-11-30T17:28:55+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-30T17:28:55+00:00 1             0.88472389    0.06514954    0.09854217    0.89030883
+2026-11-30T17:28:55+00:00 4             0.75016850    0.10954577    0.15812720    0.77101968
+2026-11-30T17:28:55+00:00 8             0.59928855    0.14746867    0.20797831    0.65395815
+2026-11-30T17:28:55+00:00 12            0.47709754    0.17390888    0.24188854    0.57005857
+2026-11-30T17:28:55+00:00 
+[VALIDATION] Joint Horizon Evaluation (Median)
+2026-11-30T17:28:55+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-30T17:28:55+00:00 1             0.94457465    0.04167715    0.06207459    0.94592860
+2026-11-30T17:28:55+00:00 4             0.82619687    0.07422810    0.10678647    0.83628658
+2026-11-30T17:28:55+00:00 8             0.67221398    0.10191994    0.14399714    0.70792393
+2026-11-30T17:28:55+00:00 12            0.54484030    0.12192959    0.17149918    0.61124832
+2026-11-30T17:28:55+00:00 
+[VALIDATION] Joint Horizon Evaluation (Max)
+2026-11-30T17:28:55+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-30T17:28:55+00:00 1             0.99963788    3.58988567    5.96687364    0.99966487
+2026-11-30T17:28:55+00:00 4             0.99829245    4.56691284    6.64068143    0.99841062
+2026-11-30T17:28:55+00:00 8             0.99445559    5.30934959    7.33674283    0.99458129
+2026-11-30T17:28:55+00:00 12            0.98840683    5.87434093    7.91490245    0.98867715
+2026-11-30T17:28:55+00:00 
+[VALIDATION] Joint Horizon Evaluation (Valid Wells)
+2026-11-30T17:28:55+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-30T17:28:55+00:00 1                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 4                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 8                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 12                  3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 
+[VALIDATION] Individual Lead-Time Evaluation (Min)
+2026-11-30T17:28:55+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-30T17:28:55+00:00 1            -0.50455650    0.00377402    0.00508795    0.00989215
+2026-11-30T17:28:55+00:00 2            -0.46847297    0.00622925    0.00832430    0.00383255
+2026-11-30T17:28:55+00:00 3            -0.67128211    0.00894926    0.01171543    0.00029883
+2026-11-30T17:28:55+00:00 4            -0.98315476    0.01041518    0.01381593    0.00021466
+2026-11-30T17:28:55+00:00 5            -1.32373420    0.01187332    0.01580468    0.00002209
+2026-11-30T17:28:55+00:00 6            -1.70602546    0.01328983    0.01804665    0.00000450
+2026-11-30T17:28:55+00:00 7            -2.00723769    0.01449406    0.01873756    0.00001238
+2026-11-30T17:28:55+00:00 8            -2.23178220    0.01590419    0.01980498    0.00000229
+2026-11-30T17:28:55+00:00 9            -2.60617395    0.01669602    0.02084728    0.00000733
+2026-11-30T17:28:55+00:00 10           -3.32962783    0.01709427    0.02122827    0.00000000
+2026-11-30T17:28:55+00:00 11           -4.24281983    0.01744529    0.02183274    0.00000018
+2026-11-30T17:28:55+00:00 12           -5.21686737    0.01828518    0.02280795    0.00000241
+2026-11-30T17:28:55+00:00 
+[VALIDATION] Individual Lead-Time Evaluation (Mean)
+2026-11-30T17:28:55+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-30T17:28:55+00:00 1             0.88472389    0.06514954    0.09854217    0.89030883
+2026-11-30T17:28:55+00:00 2             0.78820125    0.10017593    0.14202244    0.80275751
+2026-11-30T17:28:55+00:00 3             0.70307335    0.12588566    0.17331184    0.73373771
+2026-11-30T17:28:55+00:00 4             0.62508988    0.14697195    0.19834973    0.67499126
+2026-11-30T17:28:55+00:00 5             0.54634921    0.16482799    0.22052310    0.62144114
+2026-11-30T17:28:55+00:00 6             0.47851816    0.17957068    0.23886034    0.57443259
+2026-11-30T17:28:55+00:00 7             0.41430543    0.19279943    0.25524734    0.53224731
+2026-11-30T17:28:55+00:00 8             0.35250543    0.20436820    0.26938996    0.49944246
+2026-11-30T17:28:55+00:00 9             0.29805917    0.21404283    0.28126845    0.47029476
+2026-11-30T17:28:55+00:00 10            0.24808986    0.22348470    0.29241414    0.44217250
+2026-11-30T17:28:55+00:00 11            0.20615246    0.23176091    0.30209051    0.41829006
+2026-11-30T17:28:55+00:00 12            0.17369766    0.23786875    0.30964834    0.40114337
+2026-11-30T17:28:55+00:00 
+[VALIDATION] Individual Lead-Time Evaluation (Median)
+2026-11-30T17:28:55+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-30T17:28:55+00:00 1             0.94457465    0.04167715    0.06207459    0.94592860
+2026-11-30T17:28:55+00:00 2             0.86926672    0.06624074    0.09381841    0.87527347
+2026-11-30T17:28:55+00:00 3             0.78926776    0.08532619    0.11778094    0.80400146
+2026-11-30T17:28:55+00:00 4             0.70801461    0.10110459    0.13649901    0.73957963
+2026-11-30T17:28:55+00:00 5             0.62729285    0.11398420    0.15334069    0.67853474
+2026-11-30T17:28:55+00:00 6             0.55430731    0.12488242    0.16707737    0.61940165
+2026-11-30T17:28:55+00:00 7             0.48466078    0.13601920    0.18026396    0.56425192
+2026-11-30T17:28:55+00:00 8             0.41854713    0.14510724    0.19167274    0.52478539
+2026-11-30T17:28:55+00:00 9             0.35955011    0.15226631    0.20116579    0.48656650
+2026-11-30T17:28:55+00:00 10            0.31227703    0.15931283    0.20988045    0.45065997
+2026-11-30T17:28:55+00:00 11            0.26784219    0.16476308    0.21703016    0.41993029
+2026-11-30T17:28:55+00:00 12            0.23423011    0.16981895    0.22212491    0.39650070
+2026-11-30T17:28:55+00:00 
+[VALIDATION] Individual Lead-Time Evaluation (Max)
+2026-11-30T17:28:55+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-30T17:28:55+00:00 1             0.99963788    3.58988567    5.96687364    0.99966487
+2026-11-30T17:28:55+00:00 2             0.99911259    4.25169214    6.14706715    0.99917967
+2026-11-30T17:28:55+00:00 3             0.99812763    4.91410596    6.97968585    0.99830329
+2026-11-30T17:28:55+00:00 4             0.99633730    5.51196761    7.36807773    0.99675503
+2026-11-30T17:28:55+00:00 5             0.99459781    5.64261574    7.59861381    0.99523302
+2026-11-30T17:28:55+00:00 6             0.99248874    5.85483926    7.71421060    0.99358341
+2026-11-30T17:28:55+00:00 7             0.98972545    6.22934739    8.27099564    0.99152719
+2026-11-30T17:28:55+00:00 8             0.98622922    6.51683296    8.65084953    0.98882871
+2026-11-30T17:28:55+00:00 9             0.98322116    6.72746797    8.80017639    0.98641049
+2026-11-30T17:28:55+00:00 10            0.97863943    7.08180147    9.04463239    0.98292665
+2026-11-30T17:28:55+00:00 11            0.97473529    7.10709277    9.08407528    0.97988614
+2026-11-30T17:28:55+00:00 12            0.97072288    7.10093221    9.21949232    0.97683298
+2026-11-30T17:28:55+00:00 
+[VALIDATION] Individual Lead-Time Evaluation (Valid Wells)
+2026-11-30T17:28:55+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-30T17:28:55+00:00 1                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 2                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 3                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 4                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 5                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 6                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 7                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 8                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 9                   3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 10                  3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 11                  3207          3207          3207          3207
+2026-11-30T17:28:55+00:00 12                  3207          3207          3207          3207
+2026-11-30T17:29:05+00:00 TEST evaluation progress: 500/3207 wells, elapsed_s=10.85
+2026-11-30T17:29:16+00:00 TEST evaluation progress: 1000/3207 wells, elapsed_s=21.69
+2026-11-30T17:29:27+00:00 TEST evaluation progress: 1500/3207 wells, elapsed_s=32.54
+2026-11-30T17:29:38+00:00 TEST evaluation progress: 2000/3207 wells, elapsed_s=43.37
+2026-11-30T17:29:49+00:00 TEST evaluation progress: 2500/3207 wells, elapsed_s=54.22
+2026-11-30T17:30:00+00:00 TEST evaluation progress: 3000/3207 wells, elapsed_s=65.07
+2026-11-30T17:30:04+00:00 TEST_EVALUATION_COMPLETE wells=3207 origins_per_well=510 target_pairs=19626840 seconds=69.572
+2026-11-30T17:30:04+00:00 [TEST] Aggregation: equal-weight per-well scores; no pooling across wells, no negative-NSE clipping, no origin/lead de-duplication. R2 is squared Pearson correlation.
+2026-11-30T17:30:04+00:00 
+[TEST] Joint Horizon Evaluation (Min)
+2026-11-30T17:30:04+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-30T17:30:04+00:00 1            -0.39965747    0.00356444    0.00493787    0.00663485
+2026-11-30T17:30:04+00:00 4            -0.28777777    0.00694264    0.00960047    0.00759010
+2026-11-30T17:30:04+00:00 8            -0.30609763    0.00919025    0.01201050    0.00459364
+2026-11-30T17:30:04+00:00 12           -0.35387186    0.01014518    0.01341445    0.00458109
+2026-11-30T17:30:04+00:00 
+[TEST] Joint Horizon Evaluation (Mean)
+2026-11-30T17:30:04+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-30T17:30:04+00:00 1             0.91535433    0.06294476    0.09821709    0.91800249
+2026-11-30T17:30:04+00:00 4             0.81718246    0.10630295    0.15838159    0.82522187
+2026-11-30T17:30:04+00:00 8             0.71708803    0.14225416    0.20661764    0.73479117
+2026-11-30T17:30:04+00:00 12            0.63158420    0.16982174    0.24144397    0.66012723
+2026-11-30T17:30:04+00:00 
+[TEST] Joint Horizon Evaluation (Median)
+2026-11-30T17:30:04+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-30T17:30:04+00:00 1             0.96508089    0.03702369    0.05704479    0.96606783
+2026-11-30T17:30:04+00:00 4             0.89121866    0.06507839    0.09743728    0.89352698
+2026-11-30T17:30:04+00:00 8             0.78895525    0.09062968    0.13302869    0.79819634
+2026-11-30T17:30:04+00:00 12            0.69420990    0.11119133    0.15880088    0.70907616
+2026-11-30T17:30:04+00:00 
+[TEST] Joint Horizon Evaluation (Max)
+2026-11-30T17:30:04+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-30T17:30:04+00:00 1             0.99988251    4.33020991    6.90376097    0.99993230
+2026-11-30T17:30:04+00:00 4             0.99929330    5.72606257    8.32609946    0.99959661
+2026-11-30T17:30:04+00:00 8             0.99818312    6.20611981    8.81443844    0.99881501
+2026-11-30T17:30:04+00:00 12            0.99608002    6.72765628    9.38656788    0.99741801
+2026-11-30T17:30:04+00:00 
+[TEST] Joint Horizon Evaluation (Valid Wells)
+2026-11-30T17:30:04+00:00 Horizon              NSE           MAE          RMSE            R2
+2026-11-30T17:30:04+00:00 1                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 4                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 8                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 12                  3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 
+[TEST] Individual Lead-Time Evaluation (Min)
+2026-11-30T17:30:04+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-30T17:30:04+00:00 1            -0.39965747    0.00356444    0.00493787    0.00663485
+2026-11-30T17:30:04+00:00 2            -0.26055882    0.00551602    0.00760955    0.00719092
+2026-11-30T17:30:04+00:00 3            -0.37433378    0.00800789    0.01030983    0.00845307
+2026-11-30T17:30:04+00:00 4            -0.42462833    0.00918650    0.01193065    0.00017831
+2026-11-30T17:30:04+00:00 5            -0.41915851    0.00994590    0.01279926    0.00036067
+2026-11-30T17:30:04+00:00 6            -0.44380626    0.01056158    0.01343967    0.00000469
+2026-11-30T17:30:04+00:00 7            -0.48937043    0.01083059    0.01384947    0.00007916
+2026-11-30T17:30:04+00:00 8            -0.63551781    0.01102356    0.01436199    0.00000225
+2026-11-30T17:30:04+00:00 9            -0.82183151    0.01145916    0.01486847    0.00005607
+2026-11-30T17:30:04+00:00 10           -0.97708149    0.01176345    0.01547401    0.00000963
+2026-11-30T17:30:04+00:00 11           -1.15000272    0.01227870    0.01623165    0.00000424
+2026-11-30T17:30:04+00:00 12           -1.32952905    0.01271890    0.01677411    0.00000002
+2026-11-30T17:30:04+00:00 
+[TEST] Individual Lead-Time Evaluation (Mean)
+2026-11-30T17:30:04+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-30T17:30:04+00:00 1             0.91535433    0.06294476    0.09821709    0.91800249
+2026-11-30T17:30:04+00:00 2             0.84484374    0.09707838    0.14178880    0.85057270
+2026-11-30T17:30:04+00:00 3             0.78030749    0.12284664    0.17430165    0.79286216
+2026-11-30T17:30:04+00:00 4             0.72778622    0.14234204    0.19881756    0.74660280
+2026-11-30T17:30:04+00:00 5             0.67976669    0.15822240    0.21947959    0.70513873
+2026-11-30T17:30:04+00:00 6             0.63526949    0.17248580    0.23682013    0.66613263
+2026-11-30T17:30:04+00:00 7             0.59439200    0.18526236    0.25217813    0.63072613
+2026-11-30T17:30:04+00:00 8             0.55583849    0.19685094    0.26583835    0.59979698
+2026-11-30T17:30:04+00:00 9             0.51916913    0.20765946    0.27826144    0.56944873
+2026-11-30T17:30:04+00:00 10            0.48100662    0.21918002    0.29064049    0.53824316
+2026-11-30T17:30:04+00:00 11            0.43721507    0.23119652    0.30385110    0.50504291
+2026-11-30T17:30:04+00:00 12            0.39744562    0.24179152    0.31533027    0.47679469
+2026-11-30T17:30:04+00:00 
+[TEST] Individual Lead-Time Evaluation (Median)
+2026-11-30T17:30:04+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-30T17:30:04+00:00 1             0.96508089    0.03702369    0.05704479    0.96606783
+2026-11-30T17:30:04+00:00 2             0.91748480    0.05827682    0.08564960    0.92053575
+2026-11-30T17:30:04+00:00 3             0.86675845    0.07522154    0.10707183    0.87147261
+2026-11-30T17:30:04+00:00 4             0.81512505    0.08937136    0.12474606    0.82211235
+2026-11-30T17:30:04+00:00 5             0.76347744    0.10086643    0.14015018    0.77468533
+2026-11-30T17:30:04+00:00 6             0.71358234    0.11237902    0.15383590    0.72905477
+2026-11-30T17:30:04+00:00 7             0.66466000    0.12129039    0.16558976    0.68440507
+2026-11-30T17:30:04+00:00 8             0.61668334    0.12995616    0.17585346    0.64414345
+2026-11-30T17:30:04+00:00 9             0.57445287    0.13739635    0.18549656    0.60457510
+2026-11-30T17:30:04+00:00 10            0.53008570    0.14508814    0.19533913    0.56471080
+2026-11-30T17:30:04+00:00 11            0.47684046    0.15437844    0.20464633    0.52477547
+2026-11-30T17:30:04+00:00 12            0.43414185    0.16310197    0.21382954    0.48786815
+2026-11-30T17:30:04+00:00 
+[TEST] Individual Lead-Time Evaluation (Max)
+2026-11-30T17:30:04+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-30T17:30:04+00:00 1             0.99988251    4.33020991    6.90376097    0.99993230
+2026-11-30T17:30:04+00:00 2             0.99963328    5.65924877    8.13607982    0.99981965
+2026-11-30T17:30:04+00:00 3             0.99917647    6.40528435    8.94296739    0.99961800
+2026-11-30T17:30:04+00:00 4             0.99848353    6.50950725    9.13571853    0.99927177
+2026-11-30T17:30:04+00:00 5             0.99790705    6.56611436    9.20625722    0.99889280
+2026-11-30T17:30:04+00:00 6             0.99742832    6.55921843    9.11765793    0.99846926
+2026-11-30T17:30:04+00:00 7             0.99677637    6.68075282    9.24455306    0.99796299
+2026-11-30T17:30:04+00:00 8             0.99619674    6.93862262    9.53468674    0.99734371
+2026-11-30T17:30:04+00:00 9             0.99498300    7.17231416    9.85633885    0.99671048
+2026-11-30T17:30:04+00:00 10            0.99320663    7.55932839   10.23240203    0.99598409
+2026-11-30T17:30:04+00:00 11            0.99081602    7.98495068   10.71115304    0.99534124
+2026-11-30T17:30:04+00:00 12            0.98853812    8.36632357   10.91599801    0.99449610
+2026-11-30T17:30:04+00:00 
+[TEST] Individual Lead-Time Evaluation (Valid Wells)
+2026-11-30T17:30:04+00:00 Lead                 NSE           MAE          RMSE            R2
+2026-11-30T17:30:04+00:00 1                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 2                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 3                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 4                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 5                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 6                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 7                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 8                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 9                   3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 10                  3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 11                  3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 12                  3207          3207          3207          3207
+2026-11-30T17:30:04+00:00 {"status": "EXPERIMENT_COMPLETE", "experiment": "hier_multiscale", "trainable_parameters": 1340477, "eval_split": "both", "val_median_joint12_NSE": 0.5448403044137212, "val_mean_joint12_NSE": 0.47709754494302836, "val_median_lead12_NSE": 0.23423010566370606, "val_mean_lead12_NSE": 0.17369765522171737, "test_median_joint12_NSE": 0.6942099025837407, "test_mean_joint12_NSE": 0.6315842040348016, "test_median_lead12_NSE": 0.43414185213310197, "test_mean_lead12_NSE": 0.39744562073089856, "total_wall_seconds": 7459.756560659036, "peak_cuda_allocated_bytes": 556748288}
