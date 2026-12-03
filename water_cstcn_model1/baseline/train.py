@@ -41,6 +41,8 @@ MODEL_DEFAULTS = {
     "PatchTST": {"d_model": 128, "d_ff": 256, "e_layers": 3, "dropout": .2},
     "iTransformer": {"d_model": 128, "d_ff": 128, "e_layers": 2, "dropout": .1},
     "XLinear": {"d_model": 512, "head_dropout": .2},
+    "ModernTCN": {"d_model": 64, "e_layers": 1, "dropout": .2, "head_dropout": 0.},
+    "HydroLSTM": {"hidden_size": 128, "dropout": .2},
 }
 
 
@@ -78,6 +80,12 @@ def arguments():
     p.add_argument("--embed-dropout", type=float, default=0.)
     p.add_argument("--t-dropout", type=float, default=0.)
     p.add_argument("--c-dropout", type=float, default=0.)
+    p.add_argument("--patch-size", type=int, default=4)
+    p.add_argument("--patch-stride", type=int, default=2)
+    p.add_argument("--ffn-ratio", type=int, default=8)
+    p.add_argument("--large-size", type=int, default=15)
+    p.add_argument("--small-size", type=int, default=5)
+    p.add_argument("--lag", type=int, default=13)
     p.add_argument("--gpu-candidates", default="0,1")
     p.add_argument("--check-only", action="store_true")
     p.add_argument("--check-all", action="store_true")

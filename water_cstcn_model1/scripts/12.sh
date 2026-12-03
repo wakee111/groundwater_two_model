@@ -22,9 +22,9 @@ exec "$CONDA_PREFIX/bin/python" -u -B train.py \
   --exp-dir models \
   --checkpoint "$PROJECT_DIR/checkpoints/12.checkpoint" \
   --lock-file "${BASH_SOURCE[0]}" \
-  --model-kwargs '{"d_model": 128, "n_heads": 4, "d_ff": 256, "scales": [13, 4, 2, 1], "n_harmonics": 6, "n_poly": 2, "tcn_kernels": [3, 7, 15], "tcn_layers": 2, "fine_decay": true, "met_win_norm": true, "regime_scale": 2.0}' \
+  --model-kwargs '{"d_model": 128, "n_heads": 4, "d_ff": 256, "scales": [13, 4, 2, 1], "n_harmonics": 2, "tcn_kernels": [3, 7, 15], "tcn_layers": 2, "decay_mode": "all", "decay_init": 0.0, "state_mode": "unified", "use_dualnorm": true, "use_tcn": true, "use_spectral": true, "floor_mode": "scalar"}' \
   --seq-len 52 --pred-len 12 --enc-in 16 --c-out 1 --target GWL \
   --seed 2024 --epochs 20 --patience 5 --batch-size 512 --workers 2 \
   --learning-rate 0.001 --minimum-lr 0.0 --lr-schedule cosine --adam-epsilon 0.0001 --weight-decay 0.0001 --grad-clip 1.0 \
   --hidden-size 128 --num-layers 1 --dropout 0.2 \
-  --strict-determinism --gpu-candidates 0 --eval-split both "$@"
+  --strict-determinism --gpu-candidates 0,1 --eval-split both "$@"

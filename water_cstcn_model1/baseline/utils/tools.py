@@ -8,7 +8,7 @@ import random
 import numpy as np
 import torch
 
-MODEL_NAMES = ("Persistence", "GlobalLSTM", "GRU_OHE", "NHITS", "PatchTST", "iTransformer", "XLinear")
+MODEL_NAMES = ("Persistence", "GlobalLSTM", "GRU_OHE", "NHITS", "PatchTST", "iTransformer", "XLinear", "ModernTCN", "HydroLSTM")
 
 
 def log(message):
