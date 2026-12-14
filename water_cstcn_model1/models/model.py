@@ -191,9 +191,21 @@ class CausalMultiKernelBlock(nn.Module):
 class CoupledCausalTCN(nn.Module):
     """Time-aligned coupled water-balance encoder: infers aquifer state `h_sysid` + impulse readout."""
 
-    def __init__(self, in_dim, pred_len, d_model, d_ff, kernels=(3, 7, 15), n_layers=2, recent_k=13, dropout=0.2):
+    def __init__(
+        self,
+        in_dim,
+        pred_len,
+        d_model,
+        d_ff,
+        kernels=(3, 7, 15),
+        n_layers=2,
+        recent_k=13,
+        dropout=0.2,
+        use_tcn_head=True,
+    ):
         super().__init__()
         self.recent_k = int(recent_k)
+        self.use_tcn_head = bool(use_tcn_head)
         self.in_embed = nn.Sequential(
             nn.Linear(in_dim, d_model),
             nn.GELU(),
@@ -214,9 +226,14 @@ class CoupledCausalTCN(nn.Module):
         )
         self.sysid_norm = nn.LayerNorm(d_model)
 
-        self.recent_mix = nn.Linear(self.recent_k, pred_len, bias=False)
-        self.head_drop = nn.Dropout(dropout)
-        self.tcn_head = nn.Linear(d_model, 1)
+        if self.use_tcn_head:
+            self.recent_mix = nn.Linear(self.recent_k, pred_len, bias=False)
+            self.head_drop = nn.Dropout(dropout)
+            self.tcn_head = nn.Linear(d_model, 1)
+        else:
+            self.recent_mix = None
+            self.head_drop = None
+            self.tcn_head = None
 
     def forward(self, gwl_norm, met_local):
         dgwl = torch.zeros_like(gwl_norm)
@@ -231,8 +248,11 @@ class CoupledCausalTCN(nn.Module):
         h_last = h[:, -1, :]
         h_sysid = self.sysid_norm(h_last + self.sysid_proj(torch.cat([h_last, h_pool], dim=-1)))
 
-        h_fut = self.recent_mix(h[:, -self.recent_k :, :].transpose(1, 2)).transpose(1, 2)
-        delta_tcn = self.tcn_head(self.head_drop(h_fut)).squeeze(-1)
+        if self.use_tcn_head:
+            h_fut = self.recent_mix(h[:, -self.recent_k :, :].transpose(1, 2)).transpose(1, 2)
+            delta_tcn = self.tcn_head(self.head_drop(h_fut)).squeeze(-1)
+        else:
+            delta_tcn = None
         return h_sysid, delta_tcn
 
 
@@ -365,6 +385,7 @@ class FirstPrinciplesHydroNet(nn.Module):
         self.state_mode = str(getattr(config, "state_mode", "unified"))
         self.use_dualnorm = bool(getattr(config, "use_dualnorm", True))
         self.use_tcn = bool(getattr(config, "use_tcn", True))
+        self.use_tcn_head = bool(getattr(config, "use_tcn_head", True))
         self.use_spectral = bool(getattr(config, "use_spectral", True))
         self.floor_mode = str(getattr(config, "floor_mode", "scalar"))
 
@@ -384,6 +405,7 @@ class FirstPrinciplesHydroNet(nn.Module):
                 n_layers=self.tcn_layers,
                 recent_k=13,
                 dropout=config.dropout,
+                use_tcn_head=self.use_tcn_head,
             )
             self.gwl_fallback = None
         else:
@@ -437,9 +459,10 @@ class FirstPrinciplesHydroNet(nn.Module):
             self.spectral_branch = None
 
         # Single unified well-horizon gate over all distinct physical components
+        self.has_tcn_head = bool(self.use_tcn and self.use_tcn_head)
         self.num_mem_comps = len(self.scales) + int(self.use_spectral)
         self.num_met_comps = len(self.scales) + int(self.use_spectral)
-        self.num_total_comps = self.num_mem_comps + self.num_met_comps + int(self.use_tcn)
+        self.num_total_comps = self.num_mem_comps + self.num_met_comps + int(self.has_tcn_head)
         self.branch_gate = nn.Linear(self.d_model, self.num_total_comps * self.pred_len)
 
         self.sigma_floor = (
@@ -515,7 +538,7 @@ class FirstPrinciplesHydroNet(nn.Module):
             mem_comps.append(d_mem_spec)
             met_comps.append(d_met_spec)
 
-        all_comps = mem_comps + met_comps + ([delta_tcn] if self.use_tcn else [])
+        all_comps = mem_comps + met_comps + ([delta_tcn] if self.has_tcn_head else [])
         comp_stack = torch.stack(all_comps, dim=1)
         gates = torch.sigmoid(self.branch_gate(s_gate)).view(x.shape[0], self.num_total_comps, self.pred_len)
         weighted = comp_stack * gates

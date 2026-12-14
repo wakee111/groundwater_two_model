@@ -1,0 +1,10 @@
+target,task,n_valid,score_name,score_value,baseline_or_aux,extra_note
+CrossPeriod_Identity_Cosine,identity_consistency,3207,median_within_vs_between,0.9520265464045318,0.6937259967649639,"Top1=5.6%,Top10=20.8%,Top1pct=35.1%,MedRank=80.0"
+Memory_ACF12,regression_5fold_ridge,3207,CV_R2,0.8487349011911813,0.9258723105378831,"Spearman_r=0.9259,p=0.00e+00"
+Seasonality_R2,regression_5fold_ridge,3207,CV_R2,0.7539831980157746,0.8778433943205597,"Spearman_r=0.8778,p=0.00e+00"
+log1p_Well_Depth,regression_5fold_ridge,2265,CV_R2,0.37984274784584116,0.5687110522128904,"Spearman_r=0.5687,p=2.93e-194"
+Elevation_m,regression_5fold_ridge,3207,CV_R2,0.8963740520444976,0.875679715161426,"Spearman_r=0.8757,p=0.00e+00"
+Recharge_GWN1000_GR,regression_5fold_ridge,3207,CV_R2,0.6381071695870366,0.7489243081386636,"Spearman_r=0.7489,p=0.00e+00"
+Permeability_HUEK_K,regression_5fold_ridge,3207,CV_R2,0.2034015579329821,0.5707891536213047,"Spearman_r=0.5708,p=1.06e-276"
+Confined_vs_Unconfined,classification_5fold_logreg,928,CV_ROC_AUC,0.7934720718553271,0.5,pos_rate=0.176
+Porous_vs_NonPorous,classification_5fold_logreg,3207,CV_ROC_AUC,0.8390493199946903,0.5,pos_rate=0.701

@@ -1,0 +1,62 @@
+2026-12-13T18:23:05+00:00 EXP2_START device=cuda
+2026-12-13T18:23:12+00:00 Raw data integrity/scaler audit: 500/3207 wells
+2026-12-13T18:23:19+00:00 Raw data integrity/scaler audit: 1000/3207 wells
+2026-12-13T18:23:26+00:00 Raw data integrity/scaler audit: 1500/3207 wells
+2026-12-13T18:23:33+00:00 Raw data integrity/scaler audit: 2000/3207 wells
+2026-12-13T18:23:40+00:00 Raw data integrity/scaler audit: 2500/3207 wells
+2026-12-13T18:23:47+00:00 Raw data integrity/scaler audit: 3000/3207 wells
+2026-12-13T18:23:56+00:00 Probe extraction: 800/3207 wells, elapsed=4.7s
+2026-12-13T18:24:00+00:00 Probe extraction: 1600/3207 wells, elapsed=9.1s
+2026-12-13T18:24:05+00:00 Probe extraction: 2400/3207 wells, elapsed=13.5s
+2026-12-13T18:24:09+00:00 Probe extraction: 3200/3207 wells, elapsed=17.9s
+2026-12-13T18:24:09+00:00 Probe extraction DONE in 17.9s
+2026-12-13T18:24:09+00:00 s_slow Identity Consistency (2013-17 vs 2018-22, no well_id): within_cos_med=0.9520 vs between_cos_med=0.6937 (MWU p=0.00e+00) | Top-1=5.6%, Top-10=20.8%, Top-1%=35.1%, MedRank=80.0/3207
+2026-12-13T18:24:12+00:00 
+=== TABLE 4: s_slow IDENTITY CONSISTENCY & HYDROGEOLOGICAL LINEAR PROBES ===
+2026-12-13T18:24:12+00:00 
+                     target                        task  n_valid               score_name  score_value  baseline_or_aux                                       extra_note
+CrossPeriod_Identity_Cosine        identity_consistency     3207 median_within_vs_between     0.952027         0.693726 Top1=5.6%,Top10=20.8%,Top1pct=35.1%,MedRank=80.0
+               Memory_ACF12      regression_5fold_ridge     3207                    CV_R2     0.848735         0.925872                     Spearman_r=0.9259,p=0.00e+00
+             Seasonality_R2      regression_5fold_ridge     3207                    CV_R2     0.753983         0.877843                     Spearman_r=0.8778,p=0.00e+00
+           log1p_Well_Depth      regression_5fold_ridge     2265                    CV_R2     0.379843         0.568711                    Spearman_r=0.5687,p=2.93e-194
+                Elevation_m      regression_5fold_ridge     3207                    CV_R2     0.896374         0.875680                     Spearman_r=0.8757,p=0.00e+00
+        Recharge_GWN1000_GR      regression_5fold_ridge     3207                    CV_R2     0.638107         0.748924                     Spearman_r=0.7489,p=0.00e+00
+        Permeability_HUEK_K      regression_5fold_ridge     3207                    CV_R2     0.203402         0.570789                    Spearman_r=0.5708,p=1.06e-276
+     Confined_vs_Unconfined classification_5fold_logreg      928               CV_ROC_AUC     0.793472         0.500000                                   pos_rate=0.176
+        Porous_vs_NonPorous classification_5fold_logreg     3207               CV_ROC_AUC     0.839049         0.500000                                   pos_rate=0.701
+2026-12-13T18:24:12+00:00 
+=== TABLE 5: branch_gate MEAN WEIGHTS AT LEAD 1 vs LEAD 12 (Fast vs Slow Wells) ===
+2026-12-13T18:24:12+00:00 
+   branch_family  lead_week  all_mean  fast_wells_mean  slow_wells_mean  diff_slow_minus_fast   mwu_p_value
+     TCN_Impulse          1  0.150164         0.235503         0.087521             -0.147982 1.789659e-277
+     TCN_Impulse          6  0.286294         0.391834         0.190986             -0.200848  0.000000e+00
+     TCN_Impulse         12  0.356605         0.496494         0.215511             -0.280983  0.000000e+00
+   Fine_CFD_1w2w          1  0.190015         0.302858         0.113718             -0.189139 5.601390e-232
+   Fine_CFD_1w2w          6  0.321866         0.407549         0.245136             -0.162413 2.214131e-307
+   Fine_CFD_1w2w         12  0.411421         0.486684         0.336837             -0.149847 1.272604e-306
+Coarse_CFD_4w13w          1  0.351722         0.389867         0.329262             -0.060606 1.275516e-163
+Coarse_CFD_4w13w          6  0.433862         0.448131         0.416485             -0.031646 4.156066e-208
+Coarse_CFD_4w13w         12  0.484646         0.446752         0.512133              0.065381 5.544975e-240
+ Pure_Fourier_K2          1  0.263071         0.343417         0.209876             -0.133541 1.178248e-215
+ Pure_Fourier_K2          6  0.230657         0.275042         0.190943             -0.084099 1.099574e-262
+ Pure_Fourier_K2         12  0.265120         0.285320         0.241085             -0.044235 1.310178e-163
+2026-12-13T18:24:13+00:00 
+=== TABLE 6: var_gate METEOROLOGICAL CHANNEL SPECIALIZATION (Elevation & Depth) ===
+2026-12-13T18:24:13+00:00 
+    met_variable  all_mean_gate  high_elev_top20  low_elev_bot20  diff_high_minus_low_elev    elev_mwu_p  shallow_bot25  deep_top25  diff_shallow_minus_deep  depth_mwu_p
+        HYRAS_pr       0.488742         0.502128        0.498383                  0.003745  2.509001e-02       0.506038    0.477031                 0.029007 8.751988e-28
+       HYRAS_tas       0.369667         0.396985        0.357685                  0.039300 3.456484e-111       0.370761    0.362062                 0.008699 1.248506e-07
+    HYRAS_tasmax       0.454095         0.478257        0.447276                  0.030981  4.948767e-56       0.460543    0.436365                 0.024179 5.152028e-48
+    HYRAS_tasmin       0.401448         0.402663        0.416262                 -0.013599  1.136391e-10       0.417295    0.392539                 0.024757 5.403589e-23
+      HYRAS_hurs       0.382026         0.416405        0.360077                  0.056327  3.945064e-93       0.372757    0.371083                 0.001674 2.900012e-01
+     DWD_evapo_p       0.398837         0.441123        0.394125                  0.046998  1.283392e-15       0.422232    0.380938                 0.041293 3.103965e-17
+     DWD_evapo_r       0.399077         0.423781        0.417354                  0.006427  1.141829e-01       0.434110    0.389709                 0.044400 4.108469e-14
+   DWD_evapo_fao       0.425645         0.429708        0.438859                 -0.009151  3.951643e-03       0.443734    0.425697                 0.018037 3.192070e-08
+  DWD_soil_moist       0.376795         0.419598        0.364606                  0.054992  4.110110e-21       0.394137    0.359422                 0.034714 2.103982e-12
+DWD_soil_temp5cm       0.465006         0.471272        0.465990                  0.005282  2.945548e-03       0.472438    0.455478                 0.016961 4.429776e-24
+        ERA5_sro       0.411750         0.433533        0.410417                  0.023116  2.024612e-11       0.427258    0.397017                 0.030241 1.598453e-21
+       ERA5_ssro       0.378590         0.398094        0.377585                  0.020509  1.038239e-22       0.389486    0.356497                 0.032989 1.192965e-41
+       ERA5_sdwe       0.337366         0.360859        0.340767                  0.020091  2.415412e-15       0.345584    0.326387                 0.019197 1.292495e-14
+         ERA5_sm       0.487454         0.489649        0.503639                 -0.013989  5.917256e-06       0.507678    0.470991                 0.036687 1.139174e-29
+         ERA5_sf       0.376483         0.427770        0.360043                  0.067727  2.714420e-93       0.381895    0.353507                 0.028387 4.839560e-23
+2026-12-13T18:24:15+00:00 {"status": "EXP2_COMPLETE", "total_seconds": 70.48682781495154}
